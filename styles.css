@@ -1,0 +1,312 @@
+:root {
+  color-scheme: light;
+  --panel-bg: #0f172a;
+  --panel-text: #f1f5f9;
+  --accent: #38bdf8;
+  --accent-strong: #0ea5e9;
+  --danger: #ef4444;
+  --border: #1e293b;
+  --takeoff: #22c55e;
+  --transition-fw: #f97316;
+  --transition-mc: #a855f7;
+  --waypoint: #facc15;
+  --land: #ef4444;
+  font-family: "Noto Sans JP", "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #0b1120;
+  color: var(--panel-text);
+}
+
+#app {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+
+#control-panel {
+  width: 340px;
+  background: var(--panel-bg);
+  padding: 1.5rem;
+  overflow-y: auto;
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+#control-panel h1 {
+  margin: 0 0 0.5rem;
+  font-size: 1.6rem;
+}
+
+.panel-section h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.1rem;
+  color: var(--accent);
+}
+
+.panel-section p {
+  margin-top: 0;
+}
+
+.button-group {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.button-group button,
+.plan-controls button,
+.file-button span {
+  appearance: none;
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+  padding: 0.55rem 0.8rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  background: rgba(148, 163, 184, 0.15);
+  color: inherit;
+}
+
+.button-group button:hover,
+.plan-controls button:hover,
+.file-button span:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 16px rgba(15, 23, 42, 0.35);
+}
+
+.button-group button[data-type="TAKEOFF"] {
+  background: rgba(34, 197, 94, 0.2);
+}
+
+.button-group button[data-type="TRANSITION_TO_FW"] {
+  background: rgba(249, 115, 22, 0.2);
+}
+
+.button-group button[data-type="WAYPOINT"] {
+  background: rgba(250, 204, 21, 0.2);
+}
+
+.button-group button[data-type="TRANSITION_TO_MC"] {
+  background: rgba(168, 85, 247, 0.2);
+}
+
+.button-group button[data-type="LAND"] {
+  background: rgba(239, 68, 68, 0.2);
+}
+
+.button-group button.active {
+  border-color: var(--accent-strong);
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.25);
+}
+
+#default-altitude {
+  width: 100%;
+  padding: 0.45rem;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(15, 23, 42, 0.6);
+  color: inherit;
+  margin-top: 0.3rem;
+}
+
+#add-status,
+#validation-output {
+  min-height: 1.2rem;
+  font-size: 0.85rem;
+  color: #e2e8f0;
+  margin-top: 0.4rem;
+}
+
+#waypoint-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.waypoint-card {
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 0.75rem;
+  padding: 0.75rem;
+  background: rgba(30, 41, 59, 0.75);
+  display: grid;
+  gap: 0.35rem;
+  position: relative;
+}
+
+.waypoint-card.selected {
+  border-color: var(--accent-strong);
+  box-shadow: 0 0 0 2px rgba(14, 165, 233, 0.3);
+}
+
+.waypoint-card header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+}
+
+.waypoint-meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.35rem 0.75rem;
+  font-size: 0.85rem;
+}
+
+.waypoint-altitude {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.waypoint-altitude input {
+  flex: 1;
+  padding: 0.35rem 0.45rem;
+  border-radius: 0.4rem;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(15, 23, 42, 0.6);
+  color: inherit;
+}
+
+.card-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.3rem;
+}
+
+.card-actions button {
+  font-size: 0.8rem;
+  padding: 0.3rem 0.5rem;
+  border-radius: 0.35rem;
+  background: rgba(148, 163, 184, 0.2);
+  border: 1px solid transparent;
+}
+
+.card-actions button:hover {
+  background: rgba(148, 163, 184, 0.35);
+}
+
+.plan-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.file-button {
+  position: relative;
+  overflow: hidden;
+}
+
+.file-button input[type="file"] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.plan-controls .danger {
+  background: rgba(239, 68, 68, 0.2);
+}
+
+#map-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: #020617;
+}
+
+#map {
+  flex: 1;
+  min-height: 55vh;
+}
+
+#profile-section {
+  background: rgba(15, 23, 42, 0.85);
+  border-top: 1px solid var(--border);
+  padding: 1rem 1.5rem 1.5rem;
+}
+
+#profile-section header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+#profile-canvas-wrapper {
+  position: relative;
+  min-height: 220px;
+}
+
+#profile-empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 23, 42, 0.9);
+  border-radius: 0.75rem;
+  font-size: 0.95rem;
+  color: rgba(226, 232, 240, 0.85);
+}
+
+.marker {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.6);
+}
+
+.marker.takeoff {
+  background: var(--takeoff);
+}
+
+.marker.transition-fw {
+  background: var(--transition-fw);
+}
+
+.marker.transition-mc {
+  background: var(--transition-mc);
+}
+
+.marker.waypoint {
+  background: var(--waypoint);
+}
+
+.marker.land {
+  background: var(--land);
+}
+
+@media (max-width: 960px) {
+  #app {
+    flex-direction: column;
+  }
+
+  #control-panel {
+    width: 100%;
+    flex-direction: column;
+    flex-wrap: wrap;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+
+  #map {
+    min-height: 45vh;
+  }
+}
+
+.marker.selected {
+  transform: scale(1.25);
+  border-color: var(--accent-strong);
+}
