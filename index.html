@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AeroboStation VTOL フライトプランナー</title>
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@3.4.0/dist/maplibre-gl.css">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="https://unpkg.com/maplibre-gl@3.4.0/dist/maplibre-gl.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/ajv@8.12.0/dist/ajv7.min.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div id="app">
+    <aside id="control-panel">
+      <h1>VTOL フライトプランナー</h1>
+      <section class="panel-section">
+        <h2>ウェイポイント追加</h2>
+        <p>追加したいウェイポイント種別を選択し、地図上をクリックしてください。</p>
+        <div id="waypoint-buttons" class="button-group">
+          <button data-type="TAKEOFF">離陸地点</button>
+          <button data-type="TRANSITION_TO_FW">固定翼切り替え</button>
+          <button data-type="WAYPOINT">経由地点</button>
+          <button data-type="TRANSITION_TO_MC">回転翼切り替え</button>
+          <button data-type="LAND">着陸地点</button>
+        </div>
+        <label for="default-altitude">追加時の初期高度 (m)</label>
+        <input id="default-altitude" type="number" value="30" min="0" step="1">
+        <div id="add-status" class="status"></div>
+      </section>
+
+      <section class="panel-section">
+        <h2>ウェイポイント一覧</h2>
+        <div id="waypoint-list" aria-live="polite"></div>
+      </section>
+
+      <section class="panel-section">
+        <h2>プラン操作</h2>
+        <div class="plan-controls">
+          <button id="save-plan">.plan として保存</button>
+          <label class="file-button">
+            <input type="file" id="load-plan" accept=".plan,application/json">
+            <span>.plan を読み込む</span>
+          </label>
+          <button id="clear-plan" class="danger">すべて削除</button>
+        </div>
+        <div id="validation-output" class="status" aria-live="polite"></div>
+      </section>
+    </aside>
+
+    <main id="map-area">
+      <div id="map"></div>
+      <section id="profile-section">
+        <header>
+          <h2>地形断面</h2>
+          <p>フライトルートに沿った地形と飛行高度のプロファイルです。</p>
+        </header>
+        <div id="profile-canvas-wrapper">
+          <canvas id="elevationChart" aria-label="地形断面グラフ" role="img"></canvas>
+          <div id="profile-empty" hidden>
+            地形データを表示するには、少なくとも 2 つのウェイポイントが必要です。
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
